@@ -182,13 +182,221 @@ function arcade(snow){
   draw();
   clean = () => { active = false; cancelAnimationFrame(frame); bg.onload = avatar.onload = null; keys.clear(); window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); };
 }
-function puzzle(){let n=3,art=0,board=[],moves=0,drag=null;const select=document.createElement("select");select.setAttribute("aria-label","Choose artwork");ART.forEach((a,i)=>{let o=document.createElement("option");o.value=i;o.textContent=a.name;select.append(o)});options.append(select);select.onchange=()=>{art=Number(select.value);reset(n)};let grid=document.createElement("div");grid.className="puzzle";play.append(grid);let preview=button("Show original",()=>{let p=play.querySelector(".reveal");if(p)p.remove();else{p=document.createElement("div");p.className="reveal";p.append(image(ART[art]));play.append(p)}},options);
-function neighbors(i){return [i>=n?i-n:-1,i<n*(n-1)?i+n:-1,i%n?i-1:-1,i%n<n-1?i+1:-1].filter(x=>x>=0)}
-function reset(k){n=k;moves=0;board=Array.from({length:n*n},(_,i)=>i);let blank=board.length-1;for(let j=0;j<(n===3?14:n===4?40:85);j++){let a=neighbors(blank),i=a[Math.floor(Math.random()*a.length)];[board[i],board[blank]]=[board[blank],board[i]];blank=i}if(board.every((v,i)=>v===i)){let i=neighbors(blank)[0];[board[i],board[blank]]=[board[blank],board[i]]}play.querySelector(".reveal")?.remove();render()}
-function slide(i){const blank=board.indexOf(n*n-1);if(board.every((v,j)=>v===j)||i===blank)return false;let step=0;if(Math.floor(i/n)===Math.floor(blank/n))step=i<blank?1:-1;else if(i%n===blank%n)step=i<blank?n:-n;else return false;for(let j=blank;j!==i;j-=step)board[j]=board[j-step];board[i]=n*n-1;moves++;chime();render();return true}
-function render(){grid.style.gridTemplateColumns="repeat("+n+",minmax(0,1fr))";grid.replaceChildren();let blank=board.indexOf(n*n-1),solved=board.every((v,i)=>v===i);board.forEach((v,i)=>{let b=button("",()=>slide(i),grid);b.className="piece"+(v===n*n-1&&!solved?" blank":"");b.setAttribute("aria-label",v===n*n-1&&!solved?"Empty tile":"Tile "+(v+1));if(v!==n*n-1||solved){b.style.backgroundImage='url("'+ART[art].src+'")';b.style.backgroundSize=n*100+"% "+n*100+"%";b.style.backgroundPosition=(v%n)*100/(n-1)+"% "+Math.floor(v/n)*100/(n-1)+"%";b.onpointerdown=e=>{if(solved||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,i,b};b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(drag?.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;const horizontal=Math.abs(dx)>Math.abs(dy);const direction=horizontal?Math.sign(dx):Math.sign(dy);const valid=horizontal?Math.floor(i/n)===Math.floor(blank/n)&&Math.sign(blank-i)===direction:i%n===blank%n&&Math.sign(blank-i)===direction;if(valid){const limit=b.clientWidth*.85;b.style.transform=horizontal?"translateX("+Math.max(-limit,Math.min(limit,dx))+"px)":"translateY("+Math.max(-limit,Math.min(limit,dy))+"px)";b.style.zIndex="2"}else b.style.transform=""};b.onpointerup=e=>{if(drag?.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;b.style.transform="";b.style.zIndex="";if(Math.max(Math.abs(dx),Math.abs(dy))>12){e.preventDefault();let horiz=Math.abs(dx)>Math.abs(dy);if(horiz?Math.floor(i/n)===Math.floor(blank/n)&&Math.sign(dx)===Math.sign(blank-i):i%n===blank%n&&Math.sign(dy)===Math.sign(blank-i)){slide(i)}else{b.onclick=()=>{};setTimeout(()=>{b.onclick=()=>slide(i)},350)}}};b.onpointercancel=()=>{drag=null;b.style.transform="";b.style.zIndex=""}}else b.disabled=true});status.textContent=solved?"Solved! "+moves+" moves · Best "+best("puzzle-"+n+"-"+art,moves,true):"Moves: "+moves+" · Tap or swipe tiles toward the empty space"}
-
-button("3 × 3",()=>reset(3));button("4 × 4",()=>reset(4));button("5 × 5",()=>reset(5));button("Shuffle",()=>reset(n));reset(3)}
+function puzzle() {
+  let n = 3, art = 0, board = [], moves = 0, drag = null, tiles = [];
+  let startTime = 0, timer = 0, snowFrame = 0, shuffleFrame = 0, generation = 0, ready = false, tones = [];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.getElementById("pz-style")) {
+    const s = document.createElement("style");
+    s.id = "pz-style";
+    s.textContent = '.pz{position:relative;display:block;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(140,25,40,.14);box-shadow:0 12px 30px rgba(90,10,25,.28);touch-action:none;border:0;padding:0}.pz .piece{position:absolute;left:0;top:0;margin:0;padding:0;border:0;min-width:0;min-height:0;aspect-ratio:auto;border-radius:6px;background-repeat:no-repeat;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-radius .5s;cursor:grab;outline:0}.pz .piece:focus-visible{outline:3px solid #175ccc;outline-offset:-3px}.pz .piece.home{box-shadow:inset 0 0 0 2.5px rgba(255,210,100,.95)}.pz .piece.glint{animation:pzglint .7s}@keyframes pzglint{40%{filter:brightness(1.4) saturate(1.2)}}.pz.done .piece{border-radius:0;box-shadow:none}.pz .peek{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}.pz .peek.on{opacity:.92}.pz canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;border:0;background:transparent;border-radius:0;pointer-events:none;z-index:6}@media (prefers-reduced-motion:reduce){.pz .piece,.pz .peek{transition:none}.pz .piece.glint{animation:none}}';
+    document.head.append(s);
+  }
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "Choose artwork");
+  ART.forEach((a, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = a.name; select.append(o);
+  });
+  options.append(select);
+  select.onchange = () => { art = Number(select.value); reset(n); };
+  const grid = document.createElement("div");
+  grid.className = "puzzle pz";
+  play.append(grid);
+  const peek = document.createElement("img");
+  peek.className = "peek"; peek.alt = "";
+  const fx = document.createElement("canvas");
+  const g = fx.getContext("2d");
+  const preview = button("Show original", () => {
+    const on = peek.classList.toggle("on");
+    preview.textContent = on ? "Hide original" : "Show original";
+    preview.setAttribute("aria-pressed", String(on));
+  }, options);
+  preview.setAttribute("aria-pressed","false");
+  const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  const pos = (i, dx = 0, dy = 0) => "translate(calc(" + (i % n)*100 + "% + " + dx + "px), calc(" + Math.floor(i/n)*100 + "% + " + dy + "px))";
+  function neighbors(i) {
+    return [i >= n ? i - n : -1, i < n * (n - 1) ? i + n : -1, i % n ? i - 1 : -1, i % n < n - 1 ? i + 1 : -1].filter(x => x >= 0);
+  }
+  function line(i) {
+    const b = board.indexOf(n * n - 1);
+    if (i === b || i < 0) return null;
+    let step;
+    if (Math.floor(i / n) === Math.floor(b / n)) step = i < b ? 1 : -1;
+    else if (i % n === b % n) step = i < b ? n : -n;
+    else return null;
+    const cells = [];
+    for (let j = i; j !== b; j += step) cells.push(j);
+    return { axis: Math.abs(step) === 1 ? "x" : "y", dir: Math.sign(step), step, cells };
+  }
+  function build() {
+    grid.replaceChildren(); tiles = [];
+    const src = ART[art].src, round = generation;
+    peek.src = src;
+    grid.style.aspectRatio = "1";
+    const im = new Image();
+    im.onload = () => { if (generation === round && grid.isConnected) grid.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight; };
+    im.src = src;
+    for (let v = 0; v < n * n; v++) {
+      const t = document.createElement("button");
+      t.type = "button"; t.className = "piece";
+      t.style.width = 100 / n + "%"; t.style.height = 100 / n + "%";
+      t.style.backgroundImage = 'url("' + src + '")';
+      t.style.backgroundSize = n * 100 + "% " + n * 100 + "%";
+      t.style.backgroundPosition = (v % n) * 100 / (n - 1) + "% " + Math.floor(v / n) * 100 / (n - 1) + "%";
+      if (v === n * n - 1) {
+        t.style.opacity = "0"; t.disabled = true; t.tabIndex = -1; t.setAttribute("aria-hidden", "true");
+      } else wire(t, v);
+      tiles[v] = t; grid.append(t);
+    }
+    grid.append(peek, fx); place(false);
+  }
+  function place(sweep) {
+    board.forEach((v, i) => {
+      const t = tiles[v];
+      t.style.transitionDuration = sweep && !still ? ".65s" : "";
+      t.style.transitionDelay = sweep && !still ? (Math.random() * .3).toFixed(2) + "s" : "0s";
+      t.style.transform = pos(i);
+      const home = v === i && v !== n * n - 1;
+      t.classList.toggle("home", home);
+      if (v !== n * n - 1) t.setAttribute("aria-label", "Tile " + (v + 1) + (home ? ", in place" : ""));
+    });
+  }
+  const nudge = t => { if (!still && t.animate) t.animate([{ translate: "0 0" }, { translate: "5px 0" }, { translate: "-5px 0" }, { translate: "0 0" }], { duration: 240 }); };
+  function wire(t, v) {
+    const settle = cells => cells.forEach(j => { tiles[board[j]].style.transition = ""; });
+    t.onpointerdown = e => {
+      if (!ready || drag || grid.classList.contains("done") || e.button !== 0) return;
+      const i = board.indexOf(v);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, i, chain: line(i), moved: 0 };
+      t.setPointerCapture(e.pointerId);
+    };
+    t.onpointermove = e => {
+      if (drag?.id !== e.pointerId || !drag.chain) return;
+      const { axis, dir, cells } = drag.chain;
+      const size = t.getBoundingClientRect()[axis === "x" ? "width" : "height"];
+      const raw = axis === "x" ? e.clientX - drag.x : e.clientY - drag.y;
+      const d = Math.max(0, Math.min(size, raw * dir)) * dir;
+      for (const j of cells) {
+        const el = tiles[board[j]]; el.style.transition = "none";
+        el.style.transform = pos(j, axis === "x" ? d : 0, axis === "y" ? d : 0);
+      }
+      drag.moved = Math.abs(d) / size;
+    };
+    t.onpointerup = e => {
+      if (drag?.id !== e.pointerId) return;
+      const d = drag, dist = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+      drag = null;
+      if (d.chain) settle(d.chain.cells);
+      if (dist < 12 || d.moved > .3) { if (!slide(d.i)) { place(false); nudge(t); } }
+      else place(false);
+    };
+    t.onpointercancel = t.onlostpointercapture = e => {
+      if (drag?.id !== e.pointerId) return;
+      if (drag.chain) settle(drag.chain.cells);
+      drag = null; place(false);
+    };
+    t.onclick = e => { if (e.detail === 0 && !slide(board.indexOf(v))) nudge(t); };
+  }
+  function slide(i) {
+    if (!ready || grid.classList.contains("done")) return false;
+    const ln = line(i);
+    if (!ln) return false;
+    const b = board.indexOf(n * n - 1);
+    const before = board.map((v, j) => v === j);
+    for (let j = b; j !== i; j -= ln.step) board[j] = board[j - ln.step];
+    board[i] = n * n - 1; moves++;
+    if (!startTime) {
+      startTime = performance.now();
+      timer = setInterval(() => { if (!grid.isConnected) return clearInterval(timer); updateStatus(); }, 1000);
+    }
+    chime(); place(false);
+    board.forEach((v, j) => {
+      if (v === j && !before[j] && v !== n * n - 1) {
+        const t = tiles[v]; t.classList.remove("glint"); void t.offsetWidth; t.classList.add("glint");
+      }
+    });
+    if (board.every((v, j) => v === j)) win(); else updateStatus();
+    return true;
+  }
+  function updateStatus() {
+    const placed = board.filter((v, i) => v === i && v !== n * n - 1).length;
+    const secs = startTime ? Math.floor((performance.now() - startTime) / 1000) : 0;
+    status.textContent = moves === 0
+      ? "Tap or swipe a tile toward the empty space · " + placed + " of " + (n * n - 1) + " in place"
+      : "Moves " + moves + " · " + clock(secs) + " · " + placed + " of " + (n * n - 1) + " in place";
+  }
+  function win() {
+    clearInterval(timer); grid.classList.add("done"); peek.classList.remove("on");
+    preview.textContent = "Show original"; preview.setAttribute("aria-pressed","false");
+    const last = tiles[n * n - 1];
+    last.style.transition = still ? "none" : "opacity .8s .25s"; last.style.opacity = "1";
+    const secs = Math.round((performance.now() - startTime) / 1000);
+    status.textContent = "Solved! " + moves + " moves in " + clock(secs) + " · Best " + best("puzzle-" + n + "-" + art, moves, true) + " moves";
+    tones = [0, 180, 380].map(d => setTimeout(() => chime(), d));
+    if (!still) celebrate();
+  }
+  function celebrate() {
+    const r = grid.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), W = r.width, H = r.height;
+    fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sparks = Array.from({ length: 70 }, () => {
+      const a = Math.random() * 6.28, s = 80 + Math.random() * 260;
+      return { x: W / 2, y: H / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, gold: Math.random() < .6 };
+    });
+    const snow = Array.from({ length: 60 }, () => ({ x: Math.random() * W, y: -Math.random() * H, r: 1 + Math.random() * 2.6, s: 18 + Math.random() * 40, d: Math.random() * 6 }));
+    let lastT = performance.now(); const begin = lastT;
+    const loop = t => {
+      if (!grid.isConnected || !grid.classList.contains("done")) { g.clearRect(0, 0, W, H); return; }
+      const dt = Math.min(.05, (t - lastT) / 1000); lastT = t;
+      g.clearRect(0, 0, W, H);
+      const glow = Math.max(0, 1 - (t - begin) / 1500);
+      if (glow) { g.fillStyle = "rgba(255,220,140," + (.35 * glow) + ")"; g.fillRect(0, 0, W, H); }
+      for (const p of sparks) {
+        if (p.life <= 0) continue;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.life -= dt * .9;
+        g.globalAlpha = Math.max(0, p.life); g.fillStyle = p.gold ? "#ffd76a" : "#fff";
+        g.beginPath(); g.arc(p.x, p.y, 2.3, 0, 6.28); g.fill();
+      }
+      g.globalAlpha = .9; g.fillStyle = "#fff";
+      for (const f of snow) {
+        f.y += f.s * dt;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        g.beginPath(); g.arc(f.x + Math.sin(t / 1000 + f.d) * 8, f.y, f.r, 0, 6.28); g.fill();
+      }
+      g.globalAlpha = 1; snowFrame = requestAnimationFrame(loop);
+    };
+    snowFrame = requestAnimationFrame(loop);
+  }
+  function stopSnow() { cancelAnimationFrame(snowFrame); g.setTransform(1,0,0,1,0,0); g.clearRect(0, 0, fx.width, fx.height); }
+  function stopRound() { ready = false; drag = null; generation++; clearInterval(timer); cancelAnimationFrame(shuffleFrame); tones.forEach(clearTimeout); tones = []; stopSnow(); }
+  function reset(k) {
+    stopRound(); n = k; moves = 0; startTime = 0;
+    grid.classList.remove("done"); peek.classList.remove("on");
+    preview.textContent = "Show original"; preview.setAttribute("aria-pressed","false");
+    board = Array.from({ length: n * n }, (_, i) => i);
+    build();
+    let blank = board.length - 1;
+    for (let j = 0; j < (n === 3 ? 14 : n === 4 ? 40 : 85); j++) {
+      const a = neighbors(blank), i = a[Math.floor(Math.random() * a.length)];
+      [board[i], board[blank]] = [board[blank], board[i]]; blank = i;
+    }
+    if (board.every((v, i) => v === i)) {
+      const i = neighbors(blank)[0]; [board[i], board[blank]] = [board[blank], board[i]];
+    }
+    const round = generation;
+    const finish = () => { if (round !== generation || !grid.isConnected) return; place(false); ready = true; };
+    if (still) finish();
+    else shuffleFrame = requestAnimationFrame(() => { shuffleFrame = requestAnimationFrame(() => { if (round !== generation || !grid.isConnected) return; place(true); tones.push(setTimeout(finish, 1000)); }); });
+    updateStatus();
+  }
+  button("3 × 3", () => reset(3));
+  button("4 × 4", () => reset(4));
+  button("5 × 5", () => reset(5));
+  button("Shuffle", () => reset(n));
+  clean = stopRound;
+  reset(3);
+}
 function advent(){let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem("r46-doors")||"[]"))}catch{}let now=new Date(),today=now.getMonth()===11?Math.min(24,now.getDate()):24,preview=false;let grid=document.createElement("div");grid.className="doors";play.append(grid);let reveal=document.createElement("div");reveal.className="reveal";play.append(reveal);const messages=["A little kindness goes a long way.","Make time for a smile.","Enjoy the sparkle.","Send someone a happy thought.","Take a moment for wonder.","Share a little joy.","Make something with love.","Find magic in the ordinary."];function render(){grid.replaceChildren();for(let d=1;d<=24;d++){let a=ART[(d-1)%ART.length],b=button(String(d),()=>{if(!preview&&d>today)return;opened.add(d);try{localStorage.setItem("r46-doors",JSON.stringify([...opened]))}catch{}let p=document.createElement("p");p.textContent="Day "+d+" · "+messages[(d-1)%messages.length];reveal.replaceChildren(image(a),p);chime();render()},grid);b.className="door"+(opened.has(d)?" open":"");b.disabled=!preview&&d>today;b.setAttribute("aria-label","Day "+d+(b.disabled?", locked":""));if(opened.has(d)&&!b.disabled)b.replaceChildren(image(a))}status.textContent=preview?"Preview mode: all 24 doors are openable.":"Open today’s door or revisit a previous day."}button("Preview all 24 days",()=>{preview=!preview;render()});render()}
 
 const musicButton=$("music");let music=null;musicButton.onclick=async()=>{if(!music){music=new Audio("assets/music/christmas.mp3");music.loop=true;music.volume=.35}if(!music.paused){music.pause();musicButton.textContent="Music: off";musicButton.setAttribute("aria-pressed","false");return}try{await music.play();musicButton.textContent="Music: on";musicButton.setAttribute("aria-pressed","true")}catch{musicButton.textContent="Music unavailable — song not uploaded";musicButton.setAttribute("aria-pressed","false")}};
