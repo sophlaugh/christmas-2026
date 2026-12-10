@@ -3,6 +3,10 @@
 # R46 Christmas Workshop · Merry Christmas · Feliz Navidad · God Jul
 Just for fun, with love from Soph Laugh.
 
+## 🎄 Play the R46 Christmas Arcade
+
+[**Enter the Christmas Arcade**](https://sophlaugh.github.io/christmas-2026/) · Five free games featuring original R46 artwork. No downloads or registration.
+
 ## The Christmas Gallery
 <table>
 <tr>

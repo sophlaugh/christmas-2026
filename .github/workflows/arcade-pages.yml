@@ -1,0 +1,42 @@
+name: Deploy Christmas Arcade
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'arcade/**', '.github/workflows/arcade-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript and artwork
+        run: |
+          node --check arcade/games.js
+          python3 arcade/check.py
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Prepare static arcade
+        run: |
+          mkdir -p _site/assets/artwork
+          cp index.html _site/
+          cp -r arcade _site/
+          cp assets/artwork/*.jpeg assets/artwork/christmas-banner-*.png _site/assets/artwork/
+          cp ./*.jpeg _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
