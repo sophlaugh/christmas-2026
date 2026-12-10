@@ -1,0 +1,32 @@
+name: Publish inline Christmas animations
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/animate-gallery.yml'
+      - 'scripts/animate_gallery.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: christmas-gallery
+  cancel-in-progress: false
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate animated GIFs
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 scripts/animate_gallery.py
+      - name: Publish animations and README together
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/animation README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Display Christmas films as inline looping animations"
+            git push origin HEAD:main
+          fi
