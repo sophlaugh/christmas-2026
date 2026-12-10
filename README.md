@@ -31,35 +31,20 @@ Just for fun, with love from Soph Laugh.
 </table>
 
 ## Christmas in Motion
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-01-8817150ec0a1.mp4"><img src="assets/artwork/christmas-motion-01-421e4769a731.jpg" width="220" alt="Christmas video"></a>
 
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-01-8817150ec0a1.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-01-8817150ec0a1.mp4)
+<p align="center"><img src="assets/animation/christmas-motion-01-8817150ec0a1.gif" width="76%" alt="R46 Christmas animation 1"></p>
 
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-02-8b3d8b0874a6.mp4"><img src="assets/artwork/christmas-motion-02-f4e816f1f43d.jpg" width="220" alt="Christmas video"></a>
+<p align="center"><img src="assets/animation/christmas-motion-02-8b3d8b0874a6.gif" width="76%" alt="R46 Christmas animation 2"></p>
 
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-02-8b3d8b0874a6.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-02-8b3d8b0874a6.mp4)
+<p align="center"><img src="assets/animation/christmas-motion-03-4db4e21bbf80.gif" width="76%" alt="R46 Christmas animation 3"></p>
 
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-03-4db4e21bbf80.mp4"><img src="assets/artwork/christmas-motion-03-1acb8aadf7b6.jpg" width="220" alt="Christmas video"></a>
+<p align="center"><img src="assets/animation/christmas-motion-04-12a71551f53b.gif" width="76%" alt="R46 Christmas animation 4"></p>
 
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-03-4db4e21bbf80.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-03-4db4e21bbf80.mp4)
+<p align="center"><img src="assets/animation/christmas-motion-06-4fd2db1b0b60.gif" width="76%" alt="R46 Christmas animation 5"></p>
 
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-04-12a71551f53b.mp4"><img src="assets/artwork/christmas-motion-04-e1ec972df614.jpg" width="220" alt="Christmas video"></a>
+<p align="center"><img src="assets/animation/christmas-motion-07-e60f55915821.gif" width="76%" alt="R46 Christmas animation 6"></p>
 
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-04-12a71551f53b.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-04-12a71551f53b.mp4)
-
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-06-4fd2db1b0b60.mp4"><img src="assets/artwork/christmas-motion-06-de1750a5556b.jpg" width="220" alt="Christmas video"></a>
-
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-06-4fd2db1b0b60.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-06-4fd2db1b0b60.mp4)
-
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-07-e60f55915821.mp4"><img src="assets/artwork/christmas-motion-07-7af26f7860bb.jpg" width="220" alt="Christmas video"></a>
-
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-07-e60f55915821.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-07-e60f55915821.mp4)
-
-<a href="https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-08-b6ae28eaa4cf.mp4"><img src="assets/artwork/christmas-motion-08-a47f455ded99.jpg" width="220" alt="Christmas video"></a>
-
-[Open MP4 video](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/assets/videos/christmas-motion-08-b6ae28eaa4cf.mp4) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/assets/videos/christmas-motion-08-b6ae28eaa4cf.mp4)
-
-
+<p align="center"><img src="assets/animation/christmas-motion-08-b6ae28eaa4cf.gif" width="76%" alt="R46 Christmas animation 7"></p>
 
 ## Christmas Memories
 
@@ -74,9 +59,12 @@ Additional uploads from the Christmas collection.
   <a href="F7C0A04E-8DEA-44C6-B8C0-D7096913C5EE.jpeg"><img src="F7C0A04E-8DEA-44C6-B8C0-D7096913C5EE.jpeg" width="300" alt="Christmas memory 3"></a>
 </p>
 
-- [Open Christmas memory 1](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/2025-12-24%2022%3A05%3A11.mov) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/2025-12-24%2022%3A05%3A11.mov)
-- [Open Christmas memory 2](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/2025-12-25%2007%3A40%3A23.mov) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/2025-12-25%2007%3A40%3A23.mov)
-- [Open Christmas memory 3](https://raw.githubusercontent.com/sophlaugh/christmas-2026/main/f123a90767ef4a87bd769acd111d0980.mov) · [GitHub file](https://github.com/sophlaugh/christmas-2026/blob/main/f123a90767ef4a87bd769acd111d0980.mov)
+
+<p align="center"><img src="assets/animation/memory-22076370c189.gif" width="76%" alt="Christmas memory 1"></p>
+
+<p align="center"><img src="assets/animation/memory-595e03db0a11.gif" width="76%" alt="Christmas memory 2"></p>
+
+<p align="center"><img src="assets/animation/memory-be670eacd6e0.gif" width="76%" alt="Christmas memory 3"></p>
 
 **Happy Holidays! ❤️**
 
