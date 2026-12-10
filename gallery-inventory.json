@@ -1,0 +1,230 @@
+{
+  "archives": [
+    "R46-02-gallery.zip",
+    "R46-03-readme-instructions.zip",
+    "R46-video-01.zip",
+    "R46-video-02.zip",
+    "R46-video-03.zip",
+    "R46-video-04.zip",
+    "R46-video-06.zip",
+    "R46-video-07.zip",
+    "R46-video-08.zip"
+  ],
+  "media": [
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/santa-sleigh.jpeg",
+      "path": "assets/artwork/santa-sleigh-9ab0291b0dd4.jpeg",
+      "sha256": "9ab0291b0dd418ba3bf744986d78cfa5a898a1046cf6afc874b5dd4c2ab77926",
+      "bytes": 589932,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/north-pole-stamp.jpeg",
+      "path": "assets/artwork/north-pole-stamp-f8f672e703b4.jpeg",
+      "sha256": "f8f672e703b4fd6b80069dc1c7737002989f8819d59f01e7879179343cf3bf31",
+      "bytes": 309957,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/workshop.jpeg",
+      "path": "assets/artwork/workshop-467500e43bca.jpeg",
+      "sha256": "467500e43bca3c56a8c73f5b9d68df89aa7351ab902b34c9e41a6bc4731edc74",
+      "bytes": 636503,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/snow-globe.jpeg",
+      "path": "assets/artwork/snow-globe-e67e5a9037f0.jpeg",
+      "sha256": "e67e5a9037f0528d47c3a1b5dff84dbc071855072e0c22b6d383ea12967ce6fe",
+      "bytes": 475960,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/peppermint.jpeg",
+      "path": "assets/artwork/peppermint-7f5debf40de9.jpeg",
+      "sha256": "7f5debf40de9f00e4f6c61b2b76cee37e68ac2259101c3e6965aba8dedf9ec02",
+      "bytes": 511854,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/happy-holidays.jpeg",
+      "path": "assets/artwork/happy-holidays-02cfec029ce1.jpeg",
+      "sha256": "02cfec029ce1fd4354a6123420133a5a86613fecf965e63b8684383ed4e29744",
+      "bytes": 386117,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/cupcake.jpeg",
+      "path": "assets/artwork/cupcake-7150a54dfd09.jpeg",
+      "sha256": "7150a54dfd09b04ed82d56ee6fb1ca9ca83a216ffcdfcd88e503246314f98d6c",
+      "bytes": 300331,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/christmas-sparkle.jpeg",
+      "path": "assets/artwork/christmas-sparkle-ed4148511edd.jpeg",
+      "sha256": "ed4148511eddbb6174b98b74d27d40684d7550d211850a58caf7de2d7104e809",
+      "bytes": 507877,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/nutcracker.jpeg",
+      "path": "assets/artwork/nutcracker-b631a353d1e5.jpeg",
+      "sha256": "b631a353d1e50f1e1032c34419180b63157b06cdb1f9a001b45cc79335b5a71a",
+      "bytes": 501327,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/mailbox.jpeg",
+      "path": "assets/artwork/mailbox-f0b040296b8b.jpeg",
+      "sha256": "f0b040296b8b57a5f97ffd1ffcbe4bc8d36b21ac65686188428a01cb7e66023f",
+      "bytes": 340894,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/gallery/feliz-navidad.jpeg",
+      "path": "assets/artwork/feliz-navidad-977880d8730b.jpeg",
+      "sha256": "977880d8730b284c6afb68d3b4a841e3a9d2a4aed24a69d8b4b9b3dfaece1f24",
+      "bytes": 392405,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-02-gallery.zip",
+      "member": "christmas-2026/christmas-banner.png",
+      "path": "assets/artwork/christmas-banner-e32be2163181.png",
+      "sha256": "e32be2163181b6c80cc16c280b8c2d5748ab26f4e86c1c2b594124d1637341bb",
+      "bytes": 255413,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-01.zip",
+      "member": "christmas-2026/videos/christmas-motion-01.mp4",
+      "path": "assets/videos/christmas-motion-01-8817150ec0a1.mp4",
+      "sha256": "8817150ec0a12e0f13cfb832a76263251a1c353cbe821281c7c3d622ce2543e5",
+      "bytes": 4291002,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-01.zip",
+      "member": "christmas-2026/videos/christmas-motion-01.jpg",
+      "path": "assets/artwork/christmas-motion-01-421e4769a731.jpg",
+      "sha256": "421e4769a7312be19e50ce147b76427527fd5d83e67daa48b729e805386d9ad7",
+      "bytes": 19859,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-02.zip",
+      "member": "christmas-2026/videos/christmas-motion-02.mp4",
+      "path": "assets/videos/christmas-motion-02-8b3d8b0874a6.mp4",
+      "sha256": "8b3d8b0874a6ee367632001ad42ada2caf322059f1dbb05435ab3a9cd1357175",
+      "bytes": 3086041,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-02.zip",
+      "member": "christmas-2026/videos/christmas-motion-02.jpg",
+      "path": "assets/artwork/christmas-motion-02-f4e816f1f43d.jpg",
+      "sha256": "f4e816f1f43da8e04f1b1977eaa60df62004e7cad90778f150187e595722fd81",
+      "bytes": 37164,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-03.zip",
+      "member": "christmas-2026/videos/christmas-motion-03.mp4",
+      "path": "assets/videos/christmas-motion-03-4db4e21bbf80.mp4",
+      "sha256": "4db4e21bbf809ee5829ac032bd9d0093d8040a45d58067883fbe4b19596cea54",
+      "bytes": 2402853,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-03.zip",
+      "member": "christmas-2026/videos/christmas-motion-03.jpg",
+      "path": "assets/artwork/christmas-motion-03-1acb8aadf7b6.jpg",
+      "sha256": "1acb8aadf7b6a27fa1a310788b204143e7aec5d4a80b4e38cf5f4cc7e94cb63e",
+      "bytes": 26854,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-04.zip",
+      "member": "christmas-2026/videos/christmas-motion-04.mp4",
+      "path": "assets/videos/christmas-motion-04-12a71551f53b.mp4",
+      "sha256": "12a71551f53b06a53f8d7c98c9ee5bbf768e26f1a27d45a77d45dfa4a8574ef2",
+      "bytes": 3096440,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-04.zip",
+      "member": "christmas-2026/videos/christmas-motion-04.jpg",
+      "path": "assets/artwork/christmas-motion-04-e1ec972df614.jpg",
+      "sha256": "e1ec972df614f37247cee3c8aae9ba4399d3361a1a416e60b322ba205a7139e6",
+      "bytes": 42025,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-06.zip",
+      "member": "christmas-2026/videos/christmas-motion-06.mp4",
+      "path": "assets/videos/christmas-motion-06-4fd2db1b0b60.mp4",
+      "sha256": "4fd2db1b0b60a0fb515144fcea2af7e858ff0478cf066980d79bdfac60b62093",
+      "bytes": 2308141,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-06.zip",
+      "member": "christmas-2026/videos/christmas-motion-06.jpg",
+      "path": "assets/artwork/christmas-motion-06-de1750a5556b.jpg",
+      "sha256": "de1750a5556bbc2ba3317542e272f48ca53817248d8573cd5ed6435f2fdc4114",
+      "bytes": 25243,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-07.zip",
+      "member": "christmas-2026/videos/christmas-motion-07.mp4",
+      "path": "assets/videos/christmas-motion-07-e60f55915821.mp4",
+      "sha256": "e60f55915821eb2ae5317679ade0b153a81ea2723facc741d992fedddc6c6dbf",
+      "bytes": 2402991,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-07.zip",
+      "member": "christmas-2026/videos/christmas-motion-07.jpg",
+      "path": "assets/artwork/christmas-motion-07-7af26f7860bb.jpg",
+      "sha256": "7af26f7860bbebc393a6085242a445b7f5c28bbdfe15f36793539980e697d54f",
+      "bytes": 23280,
+      "kind": "artwork"
+    },
+    {
+      "archive": "R46-video-08.zip",
+      "member": "christmas-2026/videos/christmas-motion-08.mp4",
+      "path": "assets/videos/christmas-motion-08-b6ae28eaa4cf.mp4",
+      "sha256": "b6ae28eaa4cf17746e9eb99a830d605dbd3db465395526a96556579dfc46874c",
+      "bytes": 6091571,
+      "kind": "videos"
+    },
+    {
+      "archive": "R46-video-08.zip",
+      "member": "christmas-2026/videos/christmas-motion-08.jpg",
+      "path": "assets/artwork/christmas-motion-08-a47f455ded99.jpg",
+      "sha256": "a47f455ded99d54d7dc2f045b9e1f9bd90131b05d973756c3ec060a253d73df4",
+      "bytes": 24011,
+      "kind": "artwork"
+    }
+  ],
+  "duplicates": [],
+  "source_notes": [
+    "source-notes/R46-03-readme-instructions/profile-block-draft.md",
+    "source-notes/R46-03-readme-instructions/christmas-README-draft.md",
+    "source-notes/R46-03-readme-instructions/inventory.csv",
+    "source-notes/R46-03-readme-instructions/NOTES.txt"
+  ]
+}
