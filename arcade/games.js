@@ -23,13 +23,165 @@ function memory(){let timer=0,locked=false,first=null,moves=0,pairs=0,start=Date
 function hide(b){b.textContent="♥";b.setAttribute("aria-label","Face down card")}
 function flip(b,a){if(locked||b.disabled||first?.b===b)return;b.replaceChildren(image(ART[a]));b.setAttribute("aria-label",ART[a].name);if(!first){first={b,a};return}moves++;let p=first;first=null;if(p.a===a){p.b.disabled=b.disabled=true;p.b.classList.add("matched");b.classList.add("matched");pairs++;chime();status.textContent=moves+" moves · "+pairs+"/"+size+" pairs";if(pairs===size){let secs=Math.floor((Date.now()-start)/1000);status.textContent="Merry Christmas! "+moves+" moves · "+secs+"s · best "+best("memory-"+size,moves,true)+" moves"}}else{locked=true;timer=setTimeout(()=>{hide(p.b);hide(b);locked=false;status.textContent=moves+" moves · "+pairs+"/"+size+" pairs"},650)}}
 button("Easy",()=>reset(4));button("Classic",()=>reset(6));button("Challenge",()=>reset(8));button("New game",()=>reset(size));reset(6);clean=()=>clearTimeout(timer)}
-function arcade(snow){let cv=document.createElement("canvas");cv.width=640;cv.height=440;cv.setAttribute("aria-label",snow?"Snowflake catching game":"Santa sleigh game");play.append(cv);let c=cv.getContext("2d"),x=320,score=0,lives=6,level=1,objects=[],last=0,spawn=0,frame=0,active=false,started=0,keys=new Set(),avatar=new Image();avatar.src=ART[snow?11:8].src;avatar.onload=()=>{if(!active)draw()};let pad=document.createElement("div");pad.className="pad";play.append(pad);let speed=1;const move=(e)=>{let rect=cv.getBoundingClientRect();x=Math.max(65,Math.min(575,(e.clientX-rect.left)*640/rect.width))};cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);move(e);if(!active)draw()});cv.addEventListener("pointermove",e=>{if(cv.hasPointerCapture(e.pointerId)){move(e);if(!active)draw()}});
-const down=e=>{if(["ArrowLeft","ArrowRight","a","d"].includes(e.key)){e.preventDefault();keys.add(e.key)}},up=e=>keys.delete(e.key),blur=()=>keys.clear();window.addEventListener("keydown",down);window.addEventListener("keyup",up);window.addEventListener("blur",blur);
-for(const [label,key] of [["◀","ArrowLeft"],["▶","ArrowRight"]]){let b=button(label,()=>{x=Math.max(65,Math.min(575,x+(key==="ArrowLeft"?-85:85)))},pad);b.setAttribute("aria-label",key==="ArrowLeft"?"Move left":"Move right");b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(key)}
-function draw(){c.fillStyle="#e9f4ff";c.fillRect(0,0,640,440);c.fillStyle="#fff";for(let j=0;j<35;j++){c.beginPath();c.arc((j*97)%640,(j*53)%440,2+j%3,0,Math.PI*2);c.fill()}c.fillStyle="#d1e3ee";c.fillRect(0,405,640,35);for(const o of objects){c.font="46px system-ui";c.textAlign="center";c.fillText(o.bad?"🧊":o.heart?"♥":snow?"❄":"🎁",o.x,o.y);if(o.heart){c.fillStyle="#b72039";c.fillText("♥",o.x,o.y)}c.fillStyle="#20382b"}c.save();c.beginPath();c.roundRect(x-65,310,130,106,9);c.clip();c.fillStyle="white";c.fillRect(x-65,310,130,106);if(avatar.complete&&avatar.naturalWidth){let k=Math.min(130/avatar.naturalWidth,106/avatar.naturalHeight);c.drawImage(avatar,x-avatar.naturalWidth*k/2,363-avatar.naturalHeight*k/2,avatar.naturalWidth*k,avatar.naturalHeight*k)}else{c.fillStyle="#a21d30";c.fillText(snow?"♥":"🎅",x,374)}c.restore()}
-function tick(t){if(!active)return;let dt=Math.min((t-last)/1000||0,.05);last=t;level=1+Math.floor(score/100);if(keys.has("ArrowLeft")||keys.has("a"))x-=650*dt;if(keys.has("ArrowRight")||keys.has("d"))x+=650*dt;x=Math.max(65,Math.min(575,x));spawn+=dt;if(spawn>Math.max(.75,1.45-level*.06)/speed){spawn=0;objects.push({x:30+Math.random()*580,y:-20,heart:Math.random()<.16,bad:!snow&&Math.random()<.14})}for(const o of objects){o.y+=(52+Math.min(level,12)*8)*dt*speed;if(o.y>305&&o.y<426&&Math.abs(o.x-x)<79&&!o.done){o.done=true;if(o.bad){lives--;chime(false)}else{score+=o.heart?25:10;chime()}}else if(o.y>438&&!o.done){o.done=true;if(snow&&speed>1&&!o.bad)lives--}}objects=objects.filter(o=>!o.done);status.textContent="Score "+score+" · Lives "+Math.max(0,lives)+" · Level "+level;draw();if(lives<=0||t-started>90000){active=false;status.textContent="Happy holidays! Score "+score+" · Best "+best((snow?"snow":"express")+"-"+speed,score);return}frame=requestAnimationFrame(tick)}
-function reset(){cancelAnimationFrame(frame);score=0;lives=6;level=1;objects=[];x=320;spawn=0;last=started=performance.now();active=true;frame=requestAnimationFrame(tick)}
-button("Easy",()=>{speed=.75;reset()});button("Play",()=>{speed=1;reset()});button("Challenge",()=>{speed=1.35;reset()});button("Pause",()=>{active=false;cancelAnimationFrame(frame);status.textContent="Paused. Press Play to start a new round."});status.textContent="Move with arrows, touch or the on-screen buttons. Press Play.";draw();clean=()=>{active=false;cancelAnimationFrame(frame);window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);window.removeEventListener("blur",blur)}}
+function arcade(snow){
+  const BG_NAME = "christmas-banner-e32be2163181.png";
+  const W = 640, H = 440, SY = 350;
+  const clamp = v => Math.max(70, Math.min(W - 70, v));
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H; cv.style.touchAction = "none";
+  cv.setAttribute("aria-label", snow ? "Snowflake catching game" : "Santa sleigh game");
+  play.append(cv);
+  const c = cv.getContext("2d");
+  let x = W / 2, tx = W / 2, vx = 0, score = 0, lives = 6, level = 1, combo = 0, magnet = 0, shake = 0;
+  let objects = [], parts = [], pops = [], last = 0, spawn = 0, frame = 0, active = false, started = 0, speed = 1;
+  const keys = new Set();
+  const flakes = Array.from({length: 45}, () => ({x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.5, s: 15 + Math.random() * 35, d: Math.random() * 6}));
+  const bg = new Image();
+  bg.onload = () => { if (!active) draw(); };
+  bg.src = new URL(BG_NAME, new URL(ART[0].src, document.baseURI)).href;
+  let sprite = null;
+  const avatar = new Image();
+  avatar.onload = () => { sprite = cutout(avatar); if (!active) draw(); };
+  avatar.src = ART[snow ? 11 : 8].src;
+  function cutout(img){
+    const k = Math.min(1, 320 / img.naturalWidth), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+    const o = document.createElement("canvas"); o.width = w; o.height = h;
+    const g = o.getContext("2d"); g.drawImage(img, 0, 0, w, h);
+    try {
+      const d = g.getImageData(0, 0, w, h), p = d.data, seen = new Uint8Array(w * h), stack = [];
+      const light = i => Math.min(p[i*4], p[i*4+1], p[i*4+2]) > 215;
+      for (let i = 0; i < w; i++) stack.push(i, (h - 1) * w + i);
+      for (let j = 0; j < h; j++) stack.push(j * w, j * w + w - 1);
+      while (stack.length){
+        const i = stack.pop();
+        if (seen[i] || !light(i)) continue;
+        seen[i] = 1; p[i*4+3] = 0;
+        const px = i % w;
+        if (px > 0) stack.push(i - 1);
+        if (px < w - 1) stack.push(i + 1);
+        if (i >= w) stack.push(i - w);
+        if (i < w * (h - 1)) stack.push(i + w);
+      }
+      g.putImageData(d, 0, 0);
+    } catch(e) {}
+    return o;
+  }
+  const aim = e => { const r = cv.getBoundingClientRect(); tx = clamp((e.clientX - r.left) * W / r.width); if (!active){ x = tx; draw(); } };
+  cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); aim(e); });
+  cv.addEventListener("pointermove", e => { if (cv.hasPointerCapture(e.pointerId)) aim(e); });
+  const down = e => { if (["ArrowLeft","ArrowRight","a","d"].includes(e.key)){ e.preventDefault(); keys.add(e.key); } };
+  const up = e => keys.delete(e.key), blur = () => keys.clear();
+  window.addEventListener("keydown", down); window.addEventListener("keyup", up); window.addEventListener("blur", blur);
+  const pad = document.createElement("div"); pad.className = "pad"; play.append(pad);
+  for (const [label, key] of [["◀","ArrowLeft"],["▶","ArrowRight"]]){
+    const b = button(label, () => { tx = clamp(tx + (key === "ArrowLeft" ? -85 : 85)); if (!active){ x = tx; draw(); } }, pad);
+    b.setAttribute("aria-label", key === "ArrowLeft" ? "Move left" : "Move right");
+    b.onpointerdown = e => { b.setPointerCapture(e.pointerId); keys.add(key); };
+    b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => keys.delete(key);
+  }
+  const burst = (bx, by, col, n) => { for (let i = 0; i < n; i++){ const a = Math.random() * 6.28, s = 60 + Math.random() * 160; parts.push({x: bx, y: by, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40, life: 1, col, r: 2 + Math.random() * 3}); } };
+  const pop = (px, py, text) => pops.push({x: px, y: py, text, life: 1});
+  const ICON = {gift: snow ? "❄️" : "🎁", ice: "🧊", heart: "❤️", star: "⭐"};
+  function draw(t = performance.now()){
+    c.save();
+    if (shake > 0) c.translate((Math.random() - .5) * 30 * shake, (Math.random() - .5) * 30 * shake);
+    if (bg.complete && bg.naturalWidth){
+      const k = Math.max(H / bg.naturalHeight, W / bg.naturalWidth), bw = bg.naturalWidth * k, bh = bg.naturalHeight * k;
+      c.drawImage(bg, -Math.max(0, bw - W) * (x - 70) / (W - 140), (H - bh) / 2, bw, bh);
+    } else { c.fillStyle = "#8e1b2b"; c.fillRect(0, 0, W, H); }
+    const veil = c.createLinearGradient(0, 0, 0, H);
+    veil.addColorStop(0, "rgba(25,8,20,.45)"); veil.addColorStop(1, "rgba(25,8,20,.15)");
+    c.fillStyle = veil; c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,255,255,.85)";
+    for (const f of flakes){ c.beginPath(); c.arc((f.x + Math.sin(t / 1000 + f.d) * 10 + W) % W, (f.y + t / 1000 * f.s) % H, f.r, 0, 6.28); c.fill(); }
+    c.fillStyle = "rgba(255,255,255,.92)";
+    c.beginPath(); c.moveTo(0, H);
+    for (let i = 0; i <= W; i += 20) c.lineTo(i, 412 + Math.sin(i / 55) * 7);
+    c.lineTo(W, H); c.fill();
+    c.textAlign = "center"; c.textBaseline = "middle"; c.font = "44px system-ui";
+    c.shadowColor = "rgba(255,255,255,.9)"; c.shadowBlur = 14;
+    for (const o of objects) c.fillText(ICON[o.type], o.x + Math.sin(o.y / 40 + o.ph) * 12, o.y);
+    c.shadowBlur = 0;
+    for (const p of parts){ c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill(); }
+    c.globalAlpha = 1;
+    const bob = Math.sin(t / 280) * 5, tilt = Math.max(-.25, Math.min(.25, vx / 2500));
+    c.save(); c.translate(x, SY + bob); c.rotate(tilt);
+    if (magnet > 0){ c.fillStyle = "rgba(255,210,90,.35)"; c.beginPath(); c.arc(0, 0, 80 + Math.sin(t / 120) * 6, 0, 6.28); c.fill(); }
+    c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 12; c.shadowOffsetY = 8;
+    if (sprite){ const k = Math.min(160 / sprite.width, 115 / sprite.height); c.drawImage(sprite, -sprite.width * k / 2, -sprite.height * k / 2, sprite.width * k, sprite.height * k); }
+    else { c.font = "64px system-ui"; c.fillText(snow ? "❤️" : "🛷", 0, 0); }
+    c.restore();
+    c.font = "bold 26px system-ui"; c.lineWidth = 4; c.strokeStyle = "rgba(60,10,20,.8)"; c.fillStyle = "#fff";
+    for (const p of pops){ c.globalAlpha = Math.max(0, p.life); c.strokeText(p.text, p.x, p.y); c.fillText(p.text, p.x, p.y); }
+    c.globalAlpha = 1;
+    c.font = "22px system-ui"; c.textAlign = "left"; c.fillText("❤️".repeat(Math.max(0, lives)), 14, 26);
+    c.textAlign = "right"; c.font = "bold 22px system-ui";
+    const mult = 1 + Math.floor(combo / 5);
+    if (mult > 1){ c.strokeText("Combo ×" + mult, W - 14, 26); c.fillText("Combo ×" + mult, W - 14, 26); }
+    if (magnet > 0){ c.strokeText("⭐ Magnet " + Math.ceil(magnet), W - 14, 56); c.fillText("⭐ Magnet " + Math.ceil(magnet), W - 14, 56); }
+    c.restore();
+  }
+  function tick(t){
+    if (!active) return;
+    const dt = Math.min((t - last) / 1000 || 0, .05); last = t;
+    level = 1 + Math.floor(score / 100);
+    if (keys.has("ArrowLeft") || keys.has("a")) tx = clamp(tx - 650 * dt);
+    if (keys.has("ArrowRight") || keys.has("d")) tx = clamp(tx + 650 * dt);
+    const prev = x; x += (tx - x) * Math.min(1, dt * 10); vx = (x - prev) / (dt || 1);
+    magnet = Math.max(0, magnet - dt); shake = Math.max(0, shake - dt);
+    if (Math.abs(vx) > 20 || Math.random() < .3) parts.push({x: x - Math.sign(vx || 1) * 55, y: SY + 15 + Math.random() * 10, vx: -vx * .2, vy: 20, life: .8, col: Math.random() < .5 ? "#ffd76a" : "#fff", r: 1.5 + Math.random() * 2});
+    spawn += dt;
+    if (spawn > Math.max(.75, 1.45 - level * .06) / speed){
+      spawn = 0; const r = Math.random();
+      objects.push({x: 50 + Math.random() * (W - 100), y: -30, ph: Math.random() * 6, type: !snow && r < .14 ? "ice" : r < .28 ? "heart" : r < .32 ? "star" : "gift"});
+    }
+    for (const o of objects){
+      o.y += (52 + Math.min(level, 12) * 8) * dt * speed;
+      if (magnet > 0 && o.type !== "ice") o.x += (x - o.x) * dt * 3;
+      const ox = o.x + Math.sin(o.y / 40 + o.ph) * 12;
+      if (!o.done && o.y > SY - 55 && o.y < SY + 40 && Math.abs(ox - x) < 72){
+        o.done = true;
+        if (o.type === "ice"){ lives--; combo = 0; shake = .3; burst(ox, o.y, "#bfe6ff", 16); pop(ox, o.y - 30, "Brrr!"); chime(false); }
+        else if (o.type === "star"){ magnet = 6; burst(ox, o.y, "#ffd76a", 18); pop(ox, o.y - 30, "Magnet!"); chime(); }
+        else {
+          combo++; const m = 1 + Math.floor(combo / 5), pts = (o.type === "heart" ? 25 : 10) * m;
+          score += pts; if (o.type === "heart") lives = Math.min(6, lives + 1);
+          burst(ox, o.y, o.type === "heart" ? "#ff5a76" : "#ffd76a", 10); pop(ox, o.y - 30, "+" + pts); chime();
+        }
+      } else if (!o.done && o.y > H + 20){
+        o.done = true;
+        if (o.type !== "ice" && o.type !== "star"){ combo = 0; if (snow && speed > 1) lives--; }
+      }
+    }
+    objects = objects.filter(o => !o.done);
+    for (const p of parts){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 200 * dt; p.life -= dt * 1.4; }
+    parts = parts.filter(p => p.life > 0);
+    for (const p of pops){ p.y -= 40 * dt; p.life -= dt; }
+    pops = pops.filter(p => p.life > 0);
+    status.textContent = "Score " + score + " · Lives " + Math.max(0, lives) + " · Level " + level;
+    draw(t);
+    if (lives <= 0 || t - started > 90000){
+      active = false;
+      status.textContent = "Happy holidays! Score " + score + " · Best " + best((snow ? "snow" : "express") + "-" + speed, score);
+      return;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function reset(){
+    cancelAnimationFrame(frame);
+    score = 0; lives = 6; level = 1; combo = 0; magnet = 0; shake = 0;
+    objects = []; parts = []; pops = []; x = tx = W / 2; vx = 0; spawn = 0; keys.clear();
+    last = started = performance.now(); active = true;
+    frame = requestAnimationFrame(tick);
+  }
+  button("Easy", () => { speed = .75; reset(); });
+  button("Play", () => { speed = 1; reset(); });
+  button("Challenge", () => { speed = 1.35; reset(); });
+  button("Pause", () => { active = false; cancelAnimationFrame(frame); status.textContent = "Paused. Press Play to start a new round."; });
+  status.textContent = "Drag on the sky to fly, or use the arrows. Catch ⭐ for a gift magnet. Press Play.";
+  draw();
+  clean = () => { active = false; cancelAnimationFrame(frame); bg.onload = avatar.onload = null; keys.clear(); window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); };
+}
 function puzzle(){let n=3,art=0,board=[],moves=0,drag=null;const select=document.createElement("select");select.setAttribute("aria-label","Choose artwork");ART.forEach((a,i)=>{let o=document.createElement("option");o.value=i;o.textContent=a.name;select.append(o)});options.append(select);select.onchange=()=>{art=Number(select.value);reset(n)};let grid=document.createElement("div");grid.className="puzzle";play.append(grid);let preview=button("Show original",()=>{let p=play.querySelector(".reveal");if(p)p.remove();else{p=document.createElement("div");p.className="reveal";p.append(image(ART[art]));play.append(p)}},options);
 function neighbors(i){return [i>=n?i-n:-1,i<n*(n-1)?i+n:-1,i%n?i-1:-1,i%n<n-1?i+1:-1].filter(x=>x>=0)}
 function reset(k){n=k;moves=0;board=Array.from({length:n*n},(_,i)=>i);let blank=board.length-1;for(let j=0;j<(n===3?14:n===4?40:85);j++){let a=neighbors(blank),i=a[Math.floor(Math.random()*a.length)];[board[i],board[blank]]=[board[blank],board[i]];blank=i}if(board.every((v,i)=>v===i)){let i=neighbors(blank)[0];[board[i],board[blank]]=[board[blank],board[i]]}play.querySelector(".reveal")?.remove();render()}
