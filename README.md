@@ -42,3 +42,7 @@ Just for fun, with love from Soph Laugh.
 **Happy Holidays! ❤️**
 
 [Back to Soph’s GitHub profile](https://github.com/sophlaugh)
+
+## License
+
+The arcade code and scripts are released under the [MIT License](LICENSE). The R46 artwork, banner and gallery images remain © 2026 Sophy M. Laughing unless a file says otherwise.
